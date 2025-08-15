@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product Showcase</title>
+  <meta name="description" content="A clean, responsive product showcase with search, filters and sorting—ready for GitHub Pages." />
+  <!-- Tailwind (CDN build) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config: extend fonts & container
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Ubuntu", "Cantarell", "Noto Sans", "Helvetica Neue", "Arial", "sans-serif"],
+          },
+          boxShadow: {
+            soft: "0 10px 30px -12px rgb(0 0 0 / 0.15)",
+          },
+        },
+        container: { center: true, padding: "1rem" },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Smooth focus outlines for a11y */
+    :focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; border-radius: .5rem; }
+    /* Hide scrollbars for tag row overflow on touch */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-white text-slate-800 font-sans">
+  <!-- Header -->
+  <header class="border-b border-slate-200/70 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60 sticky top-0 z-50">
+    <div class="container max-w-6xl py-4 flex items-center gap-4">
+      <a href="#" class="flex items-center gap-3 group">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-500 text-white shadow-soft">
+          <!-- Simple cube/logo -->
+          <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 7.5 12 3l9 4.5-9 4.5L3 7.5Z"/>
+            <path d="M3 12l9 4.5 9-4.5"/>
+            <path d="M3 16.5 12 21l9-4.5"/>
+          </svg>
+        </span>
+        <div>
+          <h1 class="text-lg font-semibold leading-tight">Product Showcase</h1>
+          <p class="text-xs text-slate-500 -mt-0.5">Curated tools & utilities</p>
+        </div>
+      </a>
+      <div class="ml-auto flex items-center gap-2 w-full sm:w-auto">
+        <!-- Search -->
+        <label class="relative flex-1 sm:w-80">
+          <input id="searchInput" type="search" placeholder="Search products, tags, descriptions…" class="w-full rounded-xl border border-slate-200 bg-white px-10 py-2.5 text-sm shadow-soft/30 focus:border-blue-400 focus:ring-0" />
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m21 21-4.3-4.3m1.3-4.7a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+          </span>
+        </label>
+        <!-- GitHub button -->
+        <a id="githubLink" href="#" target="_blank" class="hidden sm:inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50 shadow-soft/20">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4"><path fill-rule="evenodd" d="M12 2C6.48 2 2 6.58 2 12.25c0 4.52 2.87 8.35 6.85 9.71.5.1.69-.22.69-.49 0-.24-.01-.87-.01-1.71-2.79.62-3.38-1.37-3.38-1.37-.45-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.58 2.37 1.12 2.94.86.09-.67.36-1.12.65-1.38-2.23-.26-4.58-1.15-4.58-5.14 0-1.14.39-2.07 1.03-2.81-.1-.26-.45-1.33.1-2.77 0 0 .85-.28 2.8 1.07.81-.23 1.68-.35 2.54-.36.86 0 1.73.12 2.54.36 1.95-1.35 2.8-1.07 2.8-1.07.55 1.44.2 2.51.1 2.77.64.74 1.03 1.67 1.03 2.81 0 3.99-2.35 4.87-4.59 5.13.37.33.7.98.7 1.98 0 1.43-.01 2.57-.01 2.92 0 .27.18.6.7.49A10.27 10.27 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z" clip-rule="evenodd"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero / Intro -->
+  <section class="container max-w-6xl py-10">
+    <div class="rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-6 md:p-10 shadow-soft">
+      <div class="flex flex-col md:flex-row md:items-center gap-6">
+        <div class="md:w-2/3">
+          <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Discover handy products and micro‑tools</h2>
+          <p class="mt-3 text-slate-600">Search, filter by tags, and sort the list. Everything here is driven by a simple JSON array, so it’s easy to maintain in GitHub.</p>
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <a href="#grid" class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-white font-medium shadow-soft hover:bg-blue-700">
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h16M12 4v16"/></svg>
+              Browse items
+            </a>
+            <a href="https://github.com" target="_blank" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-slate-700 font-medium hover:bg-slate-50 shadow-soft/30">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.52 2.87 8.35 6.85 9.71.5.1.69-.22.69-.49 0-.24-.01-.87-.01-1.71-2.79.62-3.38-1.37-3.38-1.37-.45-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.58 2.37 1.12 2.94.86.09-.67.36-1.12.65-1.38-2.23-.26-4.58-1.15-4.58-5.14 0-1.14.39-2.07 1.03-2.81-.1-.26-.45-1.33.1-2.77 0 0 .85-.28 2.8 1.07.81-.23 1.68-.35 2.54-.36.86 0 1.73.12 2.54.36 1.95-1.35 2.8-1.07 2.8-1.07.55 1.44.2 2.51.1 2.77.64.74 1.03 1.67 1.03 2.81 0 3.99-2.35 4.87-4.59 5.13.37.33.7.98.7 1.98 0 1.43-.01 2.57-.01 2.92 0 .27.18.6.7.49A10.27 10.27 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+        <div class="md:w-1/3">
+          <!-- Decorative mockup -->
+          <div class="aspect-[4/3] rounded-2xl border border-slate-200 bg-white p-3 shadow-soft">
+            <div class="h-full w-full rounded-xl bg-gradient-to-br from-indigo-100 via-blue-50 to-white flex items-center justify-center">
+              <svg viewBox="0 0 200 120" class="w-4/5 h-4/5" fill="none" stroke="#3b82f6" stroke-width="4">
+                <rect x="10" y="10" width="180" height="100" rx="14"/>
+                <path d="M20 80h60M20 65h40M20 50h80"/>
+                <path d="M120 30h60v60h-60z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Controls -->
+  <section class="container max-w-6xl" id="grid">
+    <!-- Tag chips (scrollable on mobile) -->
+    <div class="flex items-center gap-2 overflow-auto no-scrollbar pb-2">
+      <button data-tag="all" class="tag-btn active inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm shadow-soft/20">All</button>
+      <button data-tag="analytics" class="tag-btn inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm shadow-soft/20">Analytics</button>
+      <button data-tag="automation" class="tag-btn inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm shadow-soft/20">Automation</button>
+      <button data-tag="productivity" class="tag-btn inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm shadow-soft/20">Productivity</button>
+      <button data-tag="devtools" class="tag-btn inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm shadow-soft/20">DevTools</button>
+      <button data-tag="security" class="tag-btn inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm shadow-soft/20">Security</button>
+    </div>
+
+    <!-- Sort + count -->
+    <div class="mt-4 mb-6 flex flex-col sm:flex-row sm:items-center gap-3">
+      <div class="text-sm text-slate-600" id="countLabel">0 items</div>
+      <div class="sm:ml-auto">
+        <label class="inline-flex items-center gap-2 text-sm text-slate-700">
+          <span>Sort by</span>
+          <select id="sortSelect" class="rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-soft/20">
+            <option value="name-asc">Name (A→Z)</option>
+            <option value="name-desc">Name (Z→A)</option>
+            <option value="date-desc">Newest</option>
+            <option value="date-asc">Oldest</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div id="cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-14 border-t border-slate-200/70">
+    <div class="container max-w-6xl py-8 flex flex-col md:flex-row items-center gap-4">
+      <p class="text-sm text-slate-500">© <span id="year"></span> Your Name — Built with ❤️ for GitHub Pages</p>
+      <a href="#" class="md:ml-auto inline-flex items-center gap-2 text-sm text-slate-600 hover:text-slate-800">
+        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14m-7-7h14"/></svg>
+        Add your products in <code>products[]</code>
+      </a>
+    </div>
+  </footer>
+
+  <template id="cardTemplate">
+    <article class="group rounded-2xl border border-slate-200 bg-white shadow-soft overflow-hidden flex flex-col">
+      <div class="aspect-video bg-gradient-to-br from-slate-100 to-white relative">
+        <img class="h-full w-full object-cover" alt="" />
+        <div class="absolute inset-0 hidden group-hover:flex items-center justify-center bg-black/5"></div>
+      </div>
+      <div class="p-4 flex flex-col gap-2">
+        <div class="flex items-start justify-between gap-3">
+          <h3 class="text-base font-semibold leading-snug"></h3>
+          <span class="shrink-0 rounded-full border border-slate-200 px-2 py-1 text-xs text-slate-600"></span>
+        </div>
+        <p class="text-sm text-slate-600 line-clamp-3"></p>
+        <div class="mt-1 flex flex-wrap gap-2"></div>
+      </div>
+      <div class="px-4 pb-4 mt-auto">
+        <a class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 6h8m0 0v8m0-8L9 15"/><path d="M14 18H6V6h4"/></svg>
+          Visit
+        </a>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    // 1) Edit this array with your own products
+    // date: YYYY-MM-DD for sorting
+    const products = [
+      {
+        name: "Endpoint Central Helper",
+        description: "Quick links and shortcuts for common administrative tasks.",
+        category: "Productivity",
+        tags: ["productivity", "automation"],
+        url: "https://example.com/endpoint-central",
+        image: "" /* optionally direct image URL */,
+        date: "2025-08-01"
+      },
+      {
+        name: "AD Audit Insights",
+        description: "Lightweight dashboard to visualize AD audit trails and sign-in anomalies.",
+        category: "Analytics",
+        tags: ["analytics", "security"],
+        url: "https://example.com/adaudit",
+        image: "",
+        date: "2025-07-20"
+      },
+      {
+        name: "Patch Pilot",
+        description: "Generate and track patch deployment windows with built-in guardrails.",
+        category: "DevTools",
+        tags: ["devtools", "automation"],
+        url: "https://example.com/patch-pilot",
+        image: "",
+        date: "2025-06-14"
+      },
+      {
+        name: "Ticket Triage",
+        description: "Smart rules to prioritize ServiceDesk tickets based on SLA and keywords.",
+        category: "Automation",
+        tags: ["automation", "productivity"],
+        url: "https://example.com/ticket-triage",
+        image: "",
+        date: "2024-12-05"
+      },
+      {
+        name: "Secure Config Genie",
+        description: "Opinionated security baselines with one‑click export to JSON/YAML.",
+        category: "Security",
+        tags: ["security", "devtools"],
+        url: "https://example.com/secure-config",
+        image: "",
+        date: "2024-10-22"
+      },
+    ];
+
+    // 2) Optional: Set your repo link (shown in header button)
+    const GITHUB_URL = "https://github.com/your-username/your-repo";
+
+    // --- Helper functions ---
+    const byQS = sel => document.querySelector(sel);
+    const byId = id => document.getElementById(id);
+    const cardsEl = byId('cards');
+    const searchInput = byId('searchInput');
+    const sortSelect = byId('sortSelect');
+    const countLabel = byId('countLabel');
+    const tagButtons = Array.from(document.querySelectorAll('.tag-btn'));
+    const githubLink = byId('githubLink');
+
+    if (GITHUB_URL && githubLink) {
+      githubLink.href = GITHUB_URL;
+      githubLink.classList.remove('hidden');
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    let activeTag = 'all';
+
+    function normalize(str){
+      return (str||'').toString().toLowerCase();
+    }
+
+    function matchesSearch(p, q){
+      if(!q) return true;
+      q = normalize(q);
+      return [p.name, p.description, p.category, ...(p.tags||[])].some(x => normalize(x).includes(q));
+    }
+
+    function matchesTag(p, tag){
+      if(tag === 'all') return true;
+      return (p.tags||[]).map(normalize).includes(normalize(tag));
+    }
+
+    function sortProducts(list, mode){
+      const sorted = [...list];
+      switch(mode){
+        case 'name-desc':
+          sorted.sort((a,b)=> a.name.localeCompare(b.name));
+          sorted.reverse();
+          break;
+        case 'date-desc':
+          sorted.sort((a,b)=> new Date(b.date) - new Date(a.date));
+          break;
+        case 'date-asc':
+          sorted.sort((a,b)=> new Date(a.date) - new Date(b.date));
+          break;
+        case 'name-asc':
+        default:
+          sorted.sort((a,b)=> a.name.localeCompare(b.name));
+      }
+      return sorted;
+    }
+
+    function placeholderSVG(title){
+      return `data:image/svg+xml;utf8,${encodeURIComponent(`
+        <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'>
+          <defs>
+            <linearGradient id='g' x1='0' x2='1'>
+              <stop offset='0' stop-color='#eef2ff'/>
+              <stop offset='1' stop-color='#eff6ff'/>
+            </linearGradient>
+          </defs>
+          <rect width='800' height='450' fill='url(#g)'/>
+          <g fill='none' stroke='#6366f1' stroke-width='6'>
+            <rect x='60' y='60' width='260' height='160' rx='18'/>
+            <rect x='360' y='60' width='380' height='280' rx='18'/>
+            <path d='M80 260h200M80 300h140M80 340h260'/>
+          </g>
+          <text x='60' y='380' fill='#334155' font-family='Inter, Arial' font-size='40' font-weight='600'>${(title||'Product')}</text>
+        </svg>
+      `)}`;
+    }
+
+    function renderCards(list){
+      cardsEl.innerHTML = '';
+      const tpl = byId('cardTemplate');
+      list.forEach(p => {
+        const node = tpl.content.cloneNode(true);
+        const img = node.querySelector('img');
+        const title = node.querySelector('h3');
+        const cat = node.querySelector('span');
+        const desc = node.querySelector('p');
+        const tagWrap = node.querySelector('div.flex.flex-wrap');
+        const link = node.querySelector('a');
+
+        img.src = p.image || placeholderSVG(p.name);
+        img.alt = p.name;
+        title.textContent = p.name;
+        cat.textContent = p.category || 'Misc';
+        desc.textContent = p.description || '';
+        link.href = p.url || '#';
+
+        (p.tags||[]).forEach(t => {
+          const chip = document.createElement('span');
+          chip.className = 'inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-700';
+          chip.textContent = t;
+          tagWrap.appendChild(chip);
+        });
+
+        cardsEl.appendChild(node);
+      });
+      countLabel.textContent = `${list.length} item${list.length===1?'':'s'}`;
+    }
+
+    function apply(){
+      const q = searchInput.value.trim();
+      const mode = sortSelect.value;
+      const filtered = products.filter(p => matchesSearch(p,q) && matchesTag(p,activeTag));
+      const sorted = sortProducts(filtered, mode);
+      renderCards(sorted);
+    }
+
+    // Event handlers
+    searchInput.addEventListener('input', apply);
+    sortSelect.addEventListener('change', apply);
+    tagButtons.forEach(btn => btn.addEventListener('click', () => {
+      tagButtons.forEach(b => b.classList.remove('active','bg-blue-600','text-white'));
+      tagButtons.forEach(b => b.classList.add('bg-white','text-slate-700'));
+      btn.classList.add('active','bg-blue-600','text-white');
+      btn.classList.remove('bg-white','text-slate-700');
+      activeTag = btn.dataset.tag;
+      apply();
+    }));
+
+    // Initial render
+    apply();
+  </script>
+</body>
+</html>
